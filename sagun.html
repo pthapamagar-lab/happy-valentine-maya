@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sagun 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; }
+
+body, html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff4e8d, #ff9a9e);
+    color: white;
+}
+
+/* Full-screen intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ff4e8d, #ff9a9e);
+    animation: glow 3s ease-in-out infinite alternate;
+    z-index: 1000;
+}
+
+@keyframes glow {
+    0% { background: linear-gradient(135deg, #ff4e8d, #ff9a9e); }
+    50% { background: linear-gradient(135deg, #ff7fa1, #ffc1c8); }
+    100% { background: linear-gradient(135deg, #ff4e8d, #ff9a9e); }
+}
+
+#intro h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2rem, 8vw, 3rem);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#intro p {
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    cursor: pointer;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    display: none;
+}
+
+.content {
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 { font-family: 'Pacifico', cursive; }
+
+#letter {
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* 🎥 VIDEO STYLE (replaces slideshow) */
+.videoContainer {
+    width: 100%;
+    max-width: 250px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+
+.videoContainer video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.buttons { position: relative; margin-top: 20px; }
+
+button {
+    padding: 12px 24px;
+    font-size: clamp(14px, 3vw, 18px);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+#yesBtn { background:white; color:#ff4e8d; }
+#noBtn { background:#ff1744; color:white; position: fixed; }
+
+#yesPage { display:none; }
+
+.rain { position: fixed; top:-10px; font-size: 20px; animation: rainFall linear infinite; }
+@keyframes rainFall { to { transform: translateY(110vh); } }
+
+.nameFloat { position: fixed; font-size: 18px; opacity: 0.6; }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div id="intro">
+    <h1>To My Valentine 😘💖</h1>
+    <p>Tap anywhere to start ✨</p>
+</div>
+
+<div class="wrapper">
+
+    <div id="mainPage" class="content">
+        <h1>Sagun</h1>
+        <div id="letter"></div>
+
+        <!-- 🎥 VIDEO (REPLACED SLIDESHOW) -->
+        <div class="videoContainer">
+            <video autoplay loop muted playsinline>
+                <source src="love.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="buttons">
+            <button id="yesBtn">YES 💘</button>
+            <button id="noBtn">NO 😜</button>
+        </div>
+    </div>
+
+    <div id="yesPage" class="content">
+        <h1>SAGUN SAID YES 😍💍</h1>
+        <p style="font-size:1.2rem;">You make my world brighter, my heart lighter, and my days filled with Love 💞</p>
+        <p><bold>I love you forever and always ❤️</bold></p>
+    </div>
+
+</div>
+
+<script>
+/* START INTRO */
+const music = document.getElementById("bgMusic");
+const intro = document.getElementById("intro");
+const wrapper = document.querySelector(".wrapper");
+
+intro.addEventListener("click", ()=>{
+    music.play();
+    intro.style.transition = "opacity 1.5s ease";
+    intro.style.opacity = 0;
+    setTimeout(()=>{
+        intro.style.display = "none";
+        wrapper.style.display = "flex";
+    }, 1500);
+});
+
+/* Typing letter */
+const text1 = "Because of you, my life is so full of melodies and sweet memories. I wish you a happy day full of love and kisses 💏💖💋";
+const text2 = "Happy Valentine's Day My Love💘";
+let i = 0;
+
+function typeLetter(){
+    const letterDiv = document.getElementById("letter");
+    if(i < text1.length){
+        letterDiv.innerHTML += text1.charAt(i);
+        i++;
+        setTimeout(typeLetter,40);
+    } else if (i === text1.length){
+        letterDiv.innerHTML += "<br><br>";
+        i++;
+        setTimeout(typeLetter, 300);
+    } else if (i > text1.length && i <= text1.length + text2.length){
+        const index = i - text1.length - 1;
+        letterDiv.innerHTML += text2.charAt(index);
+        i++;
+        setTimeout(typeLetter,40);
+    }
+}
+typeLetter();
+
+/* Love Rain */
+setInterval(()=>{
+    const drop=document.createElement("div");
+    drop.className="rain";
+    drop.innerHTML=["💖","💘","💕"][Math.floor(Math.random()*3)];
+    drop.style.left=Math.random()*100+"vw";
+    drop.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(drop);
+    setTimeout(()=>drop.remove(),8000);
+},250);
+
+/* Floating Text */
+setInterval(()=>{
+    const name = document.createElement("div");
+    name.className = "nameFloat";
+    name.innerHTML = "Happy Valentine Babe 💏💖💋";
+    name.style.left = Math.random() * 100 + "vw";
+    const size = 14 + Math.random()*14;
+    name.style.fontSize = size + "px";
+    const duration = 6 + Math.random() * 6;
+    const startY = window.innerHeight + 50;
+    const endY = -50;
+    name.style.top = startY + "px";
+    document.body.appendChild(name);
+
+    let startTime = null;
+    function animate(time){
+        if(!startTime) startTime = time;
+        const progress = (time - startTime)/(duration*1000);
+        if(progress < 1){
+            const y = startY + (endY-startY)*progress;
+            name.style.top = y + "px";
+            requestAnimationFrame(animate);
+        } else {
+            name.remove();
+        }
+    }
+    requestAnimationFrame(animate);
+}, 600);
+
+/* Buttons */
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+
+let noScale=1;
+let yesScale=1;
+
+noBtn.addEventListener("click",()=>{
+    noScale -= 0.1;
+    yesScale += 0.1;
+    if(noScale < 0.3) noScale = 0.3;
+    noBtn.style.transform=`scale(${noScale})`;
+    yesBtn.style.transform=`scale(${yesScale})`;
+    moveButton();
+});
+
+noBtn.addEventListener("mouseover",moveButton);
+
+function moveButton(){
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+}
+
+yesBtn.addEventListener("click",()=>{
+    confetti();
+    document.getElementById("mainPage").style.display="none";
+    document.getElementById("yesPage").style.display="block";
+});
+</script>
+
+</body>
+</html>
